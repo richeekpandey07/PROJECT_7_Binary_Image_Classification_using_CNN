@@ -142,7 +142,13 @@ if uploaded_file is not None:
     img = np.array(img)/255.0
     img = np.expand_dims(img,axis=0)
 
+   try:
     prediction = model.predict(img)
+except Exception as e:
+    st.error(f"Prediction Error: {e}")
+    st.write("Model Input Shape:", model.input_shape)
+    st.write("Image Shape:", img.shape)
+    st.stop()
 
     confidence = float(np.max(prediction))*100
 
