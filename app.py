@@ -52,7 +52,7 @@ st.markdown("""
 # ---------------- LOAD MODEL ----------------
 @st.cache_resource
 def load_my_model():
-    return load_model("male_female_model.h5")
+    return load_model("gender_cnn_model.keras")
 
 model = load_my_model()
 st.write("Model Input Shape:", model.input_shape)
