@@ -55,6 +55,7 @@ def load_my_model():
     return load_model("male_female_model.h5")
 
 model = load_my_model()
+st.write("Model Input Shape:", model.input_shape)
 
 # ---------------- HEADER ----------------
 st.markdown(
