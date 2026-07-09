@@ -125,6 +125,7 @@ with col2:
     """)
 
 # ---------------- PREDICTION ----------------
+# ---------------- PREDICTION ----------------
 if uploaded_file is not None:
 
     image = Image.open(uploaded_file).convert("RGB")
@@ -138,28 +139,31 @@ if uploaded_file is not None:
             use_container_width=True
         )
 
-    img = image.resize((64,64))
-    img = np.array(img)/255.0
-    img = np.expand_dims(img,axis=0)
+    img = image.resize((64, 64))
+    img = np.array(img) / 255.0
+    img = np.expand_dims(img, axis=0)
 
-   try:
-    prediction = model.predict(img)
-except Exception as e:
-    st.error(f"Prediction Error: {e}")
+    # Debug information
     st.write("Model Input Shape:", model.input_shape)
     st.write("Image Shape:", img.shape)
-    st.stop()
 
-    confidence = float(np.max(prediction))*100
+    try:
+        prediction = model.predict(img)
+
+    except Exception as e:
+        st.error(f"Prediction Error: {e}")
+        st.stop()
+
+    confidence = float(np.max(prediction)) * 100
 
     if prediction[0][0] > 0.5:
         gender = "👩 Female"
         female_prob = confidence
-        male_prob = 100-confidence
+        male_prob = 100 - confidence
     else:
         gender = "👨 Male"
         male_prob = confidence
-        female_prob = 100-confidence
+        female_prob = 100 - confidence
 
     with col2:
 
@@ -184,7 +188,7 @@ except Exception as e:
 
     st.subheader("📊 Prediction Analysis")
 
-    c1,c2 = st.columns(2)
+    c1, c2 = st.columns(2)
 
     with c1:
         st.write(f"👨 Male Probability : **{male_prob:.2f}%**")
