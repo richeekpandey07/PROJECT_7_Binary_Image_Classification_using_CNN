@@ -95,10 +95,10 @@ with st.sidebar:
 
     st.markdown("""
     **Richeek Pandey**
+    
+🔗 GitHub: https://github.com/richeekpandey07
 
-    🔗 GitHub
-
-    🔗 LinkedIn
+🔗 LinkedIn: https://www.linkedin.com/in/richeek-pandey
 
     🎓 AIML Enthusiast
     """)
